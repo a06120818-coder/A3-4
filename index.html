@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>第四單元：學校與我 — 國小三年級互動學習樂園</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #efe5fb;
+      --tertiary: #0096cc;
+      --tertiary-container: #dff5fe;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts (Non-Latin first per design_foundation.md) */
+      --font-headline: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 26px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-positive: 0 4px 16px rgb(21 128 61 / 0.18);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Shared semantic tokens */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --focus: #c2207f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    p { margin: 0; max-width: 65ch; }
+
+    .display {
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-title {
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+    }
+    .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .subhead {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+    }
+    .kicker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      letter-spacing: 0;
+    }
+    .kicker-badge.grape {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .kicker-badge.sky {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+
+    /* Hero panel */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-2xl) var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .hero-lead {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    /* Pill buttons & links */
+    .btn, .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover, .nav-pill:hover { transform: var(--pop-scale); }
+    .btn:active, .nav-pill:active { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      box-shadow: var(--shadow-grape-deep);
+    }
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--primary);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .nav-pill {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+    }
+    .nav-pill:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Live Scoreboard Banner */
+    .scoreboard-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-sky);
+    }
+    .score-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .score-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-pink);
+    }
+    .score-tile:nth-child(2) { box-shadow: var(--shadow-grape); }
+    .score-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .score-value {
+      font-size: var(--headline-size);
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      margin-top: var(--space-xs);
+    }
+    .score-tile:nth-child(2) .score-value {
+      color: var(--secondary);
+    }
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      padding: 2px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .score-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Sections */
+    .chapter-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .chapter-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .chapter-intro {
+      color: var(--on-surface-variant);
+    }
+
+    /* Sticker cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .card-icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .card:nth-child(3n+2) .card-icon-badge {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+    .card:nth-child(3n+3) .card-icon-badge {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .card-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Interactive Decision Box (阿德大隊接力) */
+    .interactive-story-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .story-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .choice-pill {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-pill:hover { transform: var(--pop-scale); border-color: var(--secondary); }
+    .choice-pill.active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .feedback-bubble {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+      color: var(--on-surface);
+      display: none;
+    }
+    .feedback-bubble.visible { display: block; }
+    .feedback-bubble.good {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+
+    /* Chapter 2: Gender chips & Privacy Traffic Light */
+    .card-wrapper { container-type: inline-size; }
+    .respect-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .myth-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .topic-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .topic-chip:hover { transform: var(--pop-scale); }
+    .topic-chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .privacy-cards {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .privacy-item {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container);
+      border: 2px solid transparent;
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .privacy-item:hover {
+      transform: var(--lift);
+      background: var(--surface-container-high);
+    }
+    .privacy-item.revealed {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .privacy-title {
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .privacy-answer {
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 700;
+      display: none;
+    }
+    .privacy-item.revealed .privacy-answer { display: block; }
+
+    /* Chapter 3: Guardians Interactive Directory */
+    .guardian-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .guardian-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      box-shadow: var(--shadow-sky);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .guardian-btn:hover { transform: var(--pop-scale); }
+    .guardian-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .guardian-detail-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .guardian-thank-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Chapter 4: DFC 4-Step Timeline + Chart */
+    .dfc-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .dfc-step-btn {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 44px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-pink);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .dfc-step-btn:hover { transform: var(--lift); }
+    .dfc-step-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .dfc-step-num {
+      font-size: var(--label-size);
+      font-weight: 700;
+      opacity: 0.9;
+    }
+    .dfc-step-name {
+      font-size: var(--subhead-size);
+      font-weight: 900;
+    }
+    .dfc-stage-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    /* Interactive Fill-in-the-Blank Quiz Cards */
+    .quiz-block {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .quiz-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .quiz-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .quiz-card.solved {
+      box-shadow: var(--shadow-positive);
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .q-number-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .q-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .q-status-pill.correct {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .q-status-pill.wrong {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .quiz-sentence {
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      line-height: 1.9;
+      color: var(--on-surface);
+    }
+
+    /* Blank slot button inside sentence */
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 112px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      margin: 0 var(--space-xs);
+      border-radius: var(--rounded-full);
+      border: 2px dashed var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      font-weight: 700;
+      vertical-align: middle;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .blank-slot:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .blank-slot.active-target {
+      border-style: solid;
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+      color: var(--primary);
+    }
+    .blank-slot.filled {
+      border-style: solid;
+      border-color: var(--secondary);
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .blank-slot.slot-correct {
+      border-style: solid;
+      border-color: var(--positive);
+      background: var(--positive-container);
+      color: var(--positive);
+      cursor: default;
+    }
+    .blank-slot.slot-wrong {
+      border-style: solid;
+      border-color: var(--error);
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Word Bank Chips */
+    .word-bank-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .word-bank-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .word-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .word-chip:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .word-chip:active:not(:disabled) { transform: scale(0.97); }
+    .word-chip.used {
+      background: var(--surface-container-high);
+      color: var(--outline);
+      border-color: transparent;
+      box-shadow: none;
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback.visible { display: flex; }
+    .quiz-feedback.correct {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+    .quiz-feedback.wrong {
+      background: var(--error-container);
+      color: var(--on-surface);
+    }
+    .quiz-feedback-title {
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback.correct .quiz-feedback-title { color: var(--positive); }
+    .quiz-feedback.wrong .quiz-feedback-title { color: var(--error); }
+
+    /* Final Summary & Self-Check Table */
+    .summary-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-2xl) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+    .domain-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .domain-bar-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .domain-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: 700;
+    }
+    .domain-score-num {
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Self-reflection checklist (from 3-4.pdf p.40) */
+    .selfcheck-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 var(--space-sm);
+    }
+    .selfcheck-table th {
+      text-align: left;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+    }
+    .selfcheck-table th:first-child { border-radius: var(--rounded) 0 0 var(--rounded); }
+    .selfcheck-table th:last-child { border-radius: 0 var(--rounded) var(--rounded) 0; }
+    .selfcheck-table td {
+      padding: var(--space-md);
+      background: var(--surface-container);
+    }
+    .selfcheck-table tr:nth-child(even) td {
+      background: var(--surface-container-high);
+    }
+    .selfcheck-table td:first-child {
+      border-radius: var(--rounded) 0 0 var(--rounded);
+      font-weight: 500;
+    }
+    .selfcheck-table td:last-child {
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .rating-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .rating-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .rating-btn:hover { transform: var(--pop-scale); }
+    .rating-btn.selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Source Note Footer */
+    .source-footer {
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    /* SVG helpers */
+    .illo-svg {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Container & Responsive rules */
+    @container (min-width: 520px) {
+      .card-inner-split { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 820px) {
+      .hero-panel,
+      .interactive-story-box,
+      .respect-grid,
+      .guardian-detail-card,
+      .dfc-stage-panel {
+        grid-template-columns: 1fr;
+      }
+      .dfc-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-panel,
+      .quiz-block,
+      .summary-panel {
+        padding: var(--space-lg);
+      }
+      .dfc-steps {
+        grid-template-columns: 1fr;
+      }
+      .selfcheck-table, .selfcheck-table tbody, .selfcheck-table tr, .selfcheck-table td {
+        display: block;
+        width: 100%;
+      }
+      .selfcheck-table thead { display: none; }
+      .selfcheck-table tr {
+        margin-bottom: var(--space-md);
+        border-radius: var(--rounded);
+        overflow: hidden;
+      }
+      .selfcheck-table td:first-child,
+      .selfcheck-table td:last-child {
+        border-radius: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero & Live Scoreboard -->
+    <header class="hero-panel">
+      <div class="hero-copy">
+        <span class="kicker-badge">
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+          國小三年級社會・第四單元
+        </span>
+        <h1 class="display">學校與我：校園生活<em>大冒險</em></h1>
+        <p class="hero-lead">
+          學校就像一個小社會！在這裡，我們學習和同學分工合作、用公平的方式競爭，懂得性別平等與保護自己，感謝守護校園的師長與志工，更能像丹鳳國小的小朋友一樣發起創意行動。點選詞彙按鈕填入空格，挑戰 12 道闖關題吧！
+        </p>
+        <nav class="chapter-nav" aria-label="學習單元導覽">
+          <a class="nav-pill" href="#sec-coop">1. 合作與競爭</a>
+          <a class="nav-pill" href="#sec-respect">2. 平等與尊重</a>
+          <a class="nav-pill" href="#sec-guardians">3. 校園守護者</a>
+          <a class="nav-pill" href="#sec-dfc">4. DFC 行動</a>
+          <a class="nav-pill" href="#sec-summary">學習成績單</a>
+        </nav>
+      </div>
+
+      <section class="scoreboard-card" aria-label="學習計分板">
+        <div class="score-metrics">
+          <div class="score-tile">
+            <div class="score-label">
+              <i data-lucide="trophy" aria-hidden="true"></i>
+              目前總分
+            </div>
+            <div class="score-value" id="hud-score">0 分</div>
+          </div>
+          <div class="score-tile">
+            <div class="score-label">
+              <i data-lucide="check-circle-2" aria-hidden="true"></i>
+              完成關卡
+            </div>
+            <div class="score-value" id="hud-progress">0 / 12</div>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="hud-bar"></div>
+        </div>
+        <div class="score-caption">
+          <span id="hud-rank">稱號：校園見習生</span>
+          <span id="hud-stars">一次答對：0 題</span>
+        </div>
+      </section>
+    </header>
+
+    <!-- Chapter 1: 合作與競爭 -->
+    <section class="chapter-section" id="sec-coop">
+      <div class="chapter-header">
+        <span class="kicker-badge">第一課・合作與競爭</span>
+        <h2 class="section-title">分工合作力量大，公平競爭更進步</h2>
+        <p class="chapter-intro">
+          學校裡有許多事情無法單靠一個人完成。透過與同學分工合作、公平競爭，並勇敢面對比賽中的成功與失敗，我們會變得更有責任感與默契。
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-icon-badge">
+            <i data-lucide="users" aria-hidden="true"></i>
+          </div>
+          <h3 class="subhead">1. 分工與合作</h3>
+          <ul class="card-list">
+            <li>打掃校園、布置教室、校園牆面彩繪與收拾餐桶，都需要大家配合。</li>
+            <li>發揮自己的長處，以認真負責的態度為團體盡心力，事情更有效率。</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-icon-badge">
+            <i data-lucide="medal" aria-hidden="true"></i>
+          </div>
+          <h3 class="subhead">2. 相互競爭</h3>
+          <ul class="card-list">
+            <li>例如游泳接力比賽與字音字形比賽，要用正確方式維持公平性。</li>
+            <li>競爭能表現能力、學習別人優點，也能激勵同伴、增加班級向心力。</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-icon-badge">
+            <i data-lucide="flame" aria-hidden="true"></i>
+          </div>
+          <h3 class="subhead">3. 勇於接受挑戰</h3>
+          <ul class="card-list">
+            <li>比賽成功會帶來信心；失敗了也不必太難過，像合唱比賽輸了可以檢討原因。</li>
+            <li>找出「練習不夠」等原因後努力改進，就能獲得寶貴經驗與更好的默契。</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Interactive Story Decision: 阿德的大隊接力 -->
+      <div class="interactive-story-box">
+        <div>
+          <span class="kicker-badge grape">課本動動腦・合作與競爭的另一種選擇</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">阿德沒辦法跑步，可以參加大隊接力嗎？</h3>
+          <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+            阿德問老師：「我可以參加大隊接力比賽嗎？」有同學擔心我們班可能會最後一名；也有同學說：「阿德也是我們班同學，全班共同參與更重要！」如果你是班上同學，會怎麼選擇？
+          </p>
+          <div class="story-choices">
+            <button type="button" class="choice-pill" onclick="selectRelayChoice('support')">贊成讓阿德一起參加</button>
+            <button type="button" class="choice-pill" onclick="selectRelayChoice('rank')">擔心得最後一名而反對</button>
+          </div>
+          <div class="feedback-bubble" id="relay-feedback" aria-live="polite"></div>
+        </div>
+        <div>
+          <svg class="illo-svg" viewBox="0 0 280 180" aria-hidden="true">
+            <rect x="10" y="130" width="260" height="28" rx="14" fill="var(--surface-container-high)"></rect>
+            <line x1="30" y1="144" x2="250" y2="144" stroke="var(--outline-variant)" stroke-width="3" stroke-dasharray="10 8"></line>
+            <circle cx="80" cy="85" r="24" fill="var(--primary-container)"></circle>
+            <circle cx="80" cy="52" r="14" fill="var(--secondary)"></circle>
+            <circle cx="148" cy="85" r="24" fill="var(--tertiary-container)"></circle>
+            <circle cx="148" cy="52" r="14" fill="var(--primary)"></circle>
+            <circle cx="212" cy="85" r="24" fill="var(--positive-container)"></circle>
+            <circle cx="212" cy="52" r="14" fill="var(--tertiary)"></circle>
+            <rect x="104" y="76" width="24" height="8" rx="4" fill="var(--primary)"></rect>
+            <path d="M55 24 L225 24" stroke="var(--tertiary)" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 6"></path>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Chapter 1 Fill-in-the-blank Quiz -->
+      <div class="quiz-block">
+        <div class="quiz-block-header">
+          <div>
+            <h3 class="subhead">第一關互動填空：合作與挑戰</h3>
+            <p style="color: var(--on-surface-variant); font-size: var(--label-size);">
+              作答小秘訣：點選下方詞彙按鈕，就會自動填入空格中！點選已填入的空格可以清除。
+            </p>
+          </div>
+          <span class="kicker-badge sky" id="badge-coop">本關進度：0 / 3</span>
+        </div>
+        <div class="quiz-list" id="quiz-list-coop"></div>
+      </div>
+    </section>
+
+    <!-- Chapter 2: 平等與尊重 -->
+    <section class="chapter-section" id="sec-respect">
+      <div class="chapter-header">
+        <span class="kicker-badge grape">第二課・平等與尊重</span>
+        <h2 class="section-title">尊重多元興趣，守護隱私與身體</h2>
+        <p class="chapter-intro">
+          每個人的想法與專長都不同，只要有能力與興趣，都不該被性別限制；同時我們也要尊重別人的祕密與物品，並學會保護自己的身體與個人資料。
+        </p>
+      </div>
+
+      <div class="respect-grid">
+        <article class="card">
+          <span class="kicker-badge">性別平等探索</span>
+          <h3 class="subhead">職業與興趣，誰說有性別限制？</h3>
+          <p style="color: var(--on-surface-variant);">點選以下生活中的例子，看看性別平等的正確觀念：</p>
+          <div class="myth-chips">
+            <button type="button" class="topic-chip" onclick="showGenderTip('insect', this)">觀察昆蟲</button>
+            <button type="button" class="topic-chip" onclick="showGenderTip('emotion', this)">表達情緒</button>
+            <button type="button" class="topic-chip" onclick="showGenderTip('police', this)">警察</button>
+            <button type="button" class="topic-chip" onclick="showGenderTip('flight', this)">空服員</button>
+            <button type="button" class="topic-chip" onclick="showGenderTip('chef', this)">廚師</button>
+          </div>
+          <div class="feedback-bubble visible good" id="gender-tip-box" aria-live="polite">
+            請點選上方的興趣或職業按鈕，認識平等發展的機會！
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="kicker-badge sky">隱私與安全紅綠燈</span>
+          <h3 class="subhead">遇到這些情況，我該怎麼辦？</h3>
+          <p style="color: var(--on-surface-variant);">點擊每一張情境卡，揭曉保護自己與尊重他人的做法：</p>
+          <div class="privacy-cards">
+            <button type="button" class="privacy-item" onclick="togglePrivacyCard(this)">
+              <span class="privacy-title">
+                <span>1. 想看同學漂亮的鉛筆盒或問考試幾分</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </span>
+              <span class="privacy-answer">先徵求同意！未經允許不可擅自翻看別人物品，也要尊重對方不想說分數的隱私。</span>
+            </button>
+            <button type="button" class="privacy-item" onclick="togglePrivacyCard(this)">
+              <span class="privacy-title">
+                <span>2. 同學未經同意就抱我，心裡很不舒服</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </span>
+              <span class="privacy-answer">勇敢「拒絕對方」！保護自己的身體自主權，不能默默忍耐。</span>
+            </button>
+            <button type="button" class="privacy-item" onclick="togglePrivacyCard(this)">
+              <span class="privacy-title">
+                <span>3. 網站說填寫個人資料就送遊戲點數</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </span>
+              <span class="privacy-answer">不要隨便填寫！洩漏個資可能會讓遊戲帳號被盜用、虛擬寶物不見。</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Chapter 2 Fill-in-the-blank Quiz -->
+      <div class="quiz-block">
+        <div class="quiz-block-header">
+          <div>
+            <h3 class="subhead">第二關互動填空：平等與保護自己</h3>
+            <p style="color: var(--on-surface-variant); font-size: var(--label-size);">
+              挑出最符合課本觀念的詞彙填入句子中吧！
+            </p>
+          </div>
+          <span class="kicker-badge sky" id="badge-respect">本關進度：0 / 3</span>
+        </div>
+        <div class="quiz-list" id="quiz-list-respect"></div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: 校園守護者與規範 -->
+    <section class="chapter-section" id="sec-guardians">
+      <div class="chapter-header">
+        <span class="kicker-badge sky">第三課・學校的服務與規範</span>
+        <h2 class="section-title">感謝校園守護者，一起遵守學校規範</h2>
+        <p class="chapter-intro">
+          校園裡有許多師長、學生服務隊與愛心志工默默為大家付出。我們要懷著感恩的心配合指導，並遵守校規、愛惜公物，做個負責任的好學生。
+        </p>
+      </div>
+
+      <div class="guardian-pills" role="tablist" aria-label="校園守護者角色選擇">
+        <button type="button" class="guardian-btn active" onclick="selectGuardian('nurse', this)">
+          <i data-lucide="heart-pulse" aria-hidden="true"></i>健康中心護理師
+        </button>
+        <button type="button" class="guardian-btn" onclick="selectGuardian('counselor', this)">
+          <i data-lucide="message-circle-heart" aria-hidden="true"></i>輔導室老師
+        </button>
+        <button type="button" class="guardian-btn" onclick="selectGuardian('guard', this)">
+          <i data-lucide="shield-check" aria-hidden="true"></i>學校警衛
+        </button>
+        <button type="button" class="guardian-btn" onclick="selectGuardian('hygiene', this)">
+          <i data-lucide="recycle" aria-hidden="true"></i>學生衛生隊
+        </button>
+        <button type="button" class="guardian-btn" onclick="selectGuardian('library', this)">
+          <i data-lucide="book-open" aria-hidden="true"></i>愛心志工
+        </button>
+        <button type="button" class="guardian-btn" onclick="selectGuardian('traffic', this)">
+          <i data-lucide="traffic-cone" aria-hidden="true"></i>交通導護志工隊
+        </button>
+      </div>
+
+      <div class="guardian-detail-card" id="guardian-detail" aria-live="polite">
+        <div>
+          <span class="kicker-badge" id="g-role-tag">各處室服務</span>
+          <h3 class="subhead" id="g-role-title" style="margin-top: var(--space-sm);">健康中心護理師</h3>
+          <p id="g-role-desc" style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+            當我們在校園裡不小心跌倒或受傷時，可以到健康中心請護理師幫忙清潔與包紮傷口，守護大家的健康。
+          </p>
+        </div>
+        <div class="guardian-thank-box">
+          <div style="font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: var(--space-xs);">
+            <i data-lucide="hand-heart" aria-hidden="true"></i>
+            我們可以這樣感謝與配合
+          </div>
+          <p id="g-role-thanks" style="color: var(--on-surface);">
+            有禮貌地說「謝謝護理師」，並聽從衛教指導好好照顧傷口。
+          </p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-icon-badge">
+            <i data-lucide="library" aria-hidden="true"></i>
+          </div>
+          <h3 class="subhead">圖書館與公物規定</h3>
+          <p style="color: var(--on-surface-variant);">
+            使用圖書館要遵守館內規定，維護下一位使用者的權利；發現公物損壞時，應主動報告師長協助處理。
+          </p>
+        </article>
+        <article class="card">
+          <div class="card-icon-badge">
+            <i data-lucide="award" aria-hidden="true"></i>
+          </div>
+          <h3 class="subhead">遊戲安全與學生責任</h3>
+          <p style="color: var(--on-surface-variant);">
+            同學不遵守遊戲場所安全規範時，要請同學排隊使用。遵守校規和班級公約，就是負責任的表現！
+          </p>
+        </article>
+      </div>
+
+      <!-- Chapter 3 Fill-in-the-blank Quiz -->
+      <div class="quiz-block">
+        <div class="quiz-block-header">
+          <div>
+            <h3 class="subhead">第三關互動填空：守護者與規範</h3>
+            <p style="color: var(--on-surface-variant); font-size: var(--label-size);">
+              認識每位守護者的工作與學校規範後，來試試看吧！
+            </p>
+          </div>
+          <span class="kicker-badge sky" id="badge-guardians">本關進度：0 / 3</span>
+        </div>
+        <div class="quiz-list" id="quiz-list-guardians"></div>
+      </div>
+    </section>
+
+    <!-- Chapter 4: DFC 改變校園行動 -->
+    <section class="chapter-section" id="sec-dfc">
+      <div class="chapter-header">
+        <span class="kicker-badge">社會充電站・DFC 創意行動</span>
+        <h2 class="section-title">丹鳳國小的「禮貌大改造」行動</h2>
+        <p class="chapter-intro">
+          新北市丹鳳國小的一群小朋友參加全球孩童創意行動挑戰（簡稱 DFC 挑戰），針對校門口同學沒跟量體溫志工打招呼的現象，透過四個步驟改變了校園！
+        </p>
+      </div>
+
+      <div class="dfc-steps">
+        <button type="button" class="dfc-step-btn active" onclick="selectDfcStep(0, this)">
+          <span class="dfc-step-num">階段 1・Feel</span>
+          <span class="dfc-step-name">感受</span>
+        </button>
+        <button type="button" class="dfc-step-btn" onclick="selectDfcStep(1, this)">
+          <span class="dfc-step-num">階段 2・Imagine</span>
+          <span class="dfc-step-name">想像</span>
+        </button>
+        <button type="button" class="dfc-step-btn" onclick="selectDfcStep(2, this)">
+          <span class="dfc-step-num">階段 3・Do</span>
+          <span class="dfc-step-name">實踐</span>
+        </button>
+        <button type="button" class="dfc-step-btn" onclick="selectDfcStep(3, this)">
+          <span class="dfc-step-num">階段 4・Share</span>
+          <span class="dfc-step-name">分享</span>
+        </button>
+      </div>
+
+      <div class="dfc-stage-panel" aria-live="polite">
+        <div>
+          <span class="kicker-badge grape" id="dfc-step-badge">階段 1：感受 (Feel)</span>
+          <h3 class="subhead" id="dfc-step-title" style="margin-top: var(--space-sm);">發現校門口的禮貌小問題</h3>
+          <p id="dfc-step-desc" style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+            小組成員發現在校門口有些同學沒有主動跟量體溫的志工打招呼，於是去訪問同學原因，發現主要是「比較害羞」或「不認識志工」。
+          </p>
+        </div>
+        <div>
+          <svg class="illo-svg" viewBox="0 0 280 155" aria-hidden="true">
+            <text x="16" y="22" font-size="13" font-weight="700" fill="var(--on-surface)">兩次禮貌大調查變化概念圖</text>
+            <line x1="16" y1="34" x2="264" y2="34" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 4"></line>
+            <text x="16" y="64" font-size="12" font-weight="700" fill="var(--on-surface-variant)">宣導前</text>
+            <rect x="74" y="50" width="90" height="18" rx="9" fill="var(--data-context)"></rect>
+            <text x="172" y="64" font-size="12" font-weight="700" fill="var(--on-surface-variant)">較少人打招呼</text>
+            <text x="16" y="106" font-size="12" font-weight="700" fill="var(--primary)">宣導後</text>
+            <rect x="74" y="92" width="166" height="18" rx="9" fill="var(--data-1)"></rect>
+            <circle cx="240" cy="101" r="6" fill="var(--primary)"></circle>
+            <text x="74" y="136" font-size="12" font-weight="700" fill="var(--secondary)">海報 + 標語 + 校園廣播後，打招呼變多了！</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Chapter 4 Fill-in-the-blank Quiz -->
+      <div class="quiz-block">
+        <div class="quiz-block-header">
+          <div>
+            <h3 class="subhead">第四關互動填空：DFC 改變校園</h3>
+            <p style="color: var(--on-surface-variant); font-size: var(--label-size);">
+              完成最後三題，就能解鎖完整單元成績單！
+            </p>
+          </div>
+          <span class="kicker-badge sky" id="badge-dfc">本關進度：0 / 3</span>
+        </div>
+        <div class="quiz-list" id="quiz-list-dfc"></div>
+      </div>
+    </section>
+
+    <!-- Final Summary & Self-Check -->
+    <section class="summary-panel" id="sec-summary">
+      <div class="quiz-block-header">
+        <div>
+          <span class="kicker-badge">單元總結・學習成績單</span>
+          <h2 class="section-title" style="margin-top: var(--space-xs);">第四單元學習<em>成績單</em></h2>
+          <p id="summary-message" style="color: var(--on-surface-variant); margin-top: var(--space-xs);">
+            完成上方 12 道互動填空題，看看你在每個主題的表現如何！
+          </p>
+        </div>
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-secondary" onclick="jumpToNextUnsolved()">
+            <i data-lucide="compass" aria-hidden="true"></i>
+            前往未完成題目
+          </button>
+          <button type="button" class="btn btn-ghost" id="btn-reset-all" onclick="handleResetAll(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            重新挑戰全部題目
+          </button>
+        </div>
+      </div>
+
+      <div class="domain-bars" id="domain-bars"></div>
+
+      <div>
+        <h3 class="subhead" style="margin-bottom: var(--space-xs);">課本自我小檢核：在學校生活中，你做到了哪些？</h3>
+        <p style="color: var(--on-surface-variant); font-size: var(--label-size); margin-bottom: var(--space-md);">
+          選出最符合自己平時表現的選項，系統會自動幫你記下來喔！
+        </p>
+        <table class="selfcheck-table">
+          <thead>
+            <tr>
+              <th>學校生活檢核項目</th>
+              <th>我的表現</th>
+            </tr>
+          </thead>
+          <tbody id="selfcheck-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <span>內容依據：國小三年級社會第四單元「學校與我」（3-4.pdf）改寫製作</span>
+      <span>祝你在校園裡快樂學習、合作成長！</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        chapter: `coop`,
+        chapterName: `合作與競爭`,
+        parts: [`學校裡有許多事情無法單靠一個人完成，例如打掃校園或收拾餐桶。大家應該發揮自己的`, `，以認真、負責的態度`, `，才能更有效率地完成任務。`],
+        answers: [`長處`, `分工合作`],
+        choices: [`長處`, `分工合作`, `大聲爭吵`, `獨自完成`],
+        explanation: `團體的事情不分你我，發揮自己的長處並以認真負責的態度分工合作，才能有效率地完成並培養責任感。`
+      },
+      {
+        id: `q2`,
+        chapter: `coop`,
+        chapterName: `合作與競爭`,
+        parts: [`班際游泳接力或大隊接力比賽，不只有`, `，也需要全班同學的配合。像課本裡的阿德雖然沒辦法跑步，但同學認為全班`, `比名次更重要，展現了團隊精神。`],
+        answers: [`競爭`, `共同參與`],
+        choices: [`競爭`, `共同參與`, `排擠同學`, `偷懶放棄`],
+        explanation: `班級間的接力競賽除了與他班競爭，更包含班上同學的合作與包容，讓全班一起參與能凝聚大家的心。`
+      },
+      {
+        id: `q3`,
+        chapter: `coop`,
+        chapterName: `合作與競爭`,
+        parts: [`合唱比賽輸了雖然會覺得難過，但我們可以一起討論失敗的`, `，發現練習時間不夠後就努力改進，從中獲得寶貴的`, `，勇敢迎接下一次挑戰。`],
+        answers: [`原因`, `經驗`],
+        choices: [`原因`, `經驗`, `抱怨`, `藉口`],
+        explanation: `失敗時不必太難過，思考失敗的原因並找出改進方法，就能把挫折變成下一次進步的寶貴經驗！`
+      },
+      {
+        id: `q4`,
+        chapter: `respect`,
+        chapterName: `平等與尊重`,
+        parts: [`每個人的能力與興趣都不一樣。不論是觀察昆蟲、表達情緒，或是未來選擇警察、廚師等職業，每個人都應該擁有公平發展的機會，不受到`, `的限制。`],
+        answers: [`性別`],
+        choices: [`性別`, `星座`, `身高`, `體重`],
+        explanation: `性別平等的精神就是：每個人都能依照自己的興趣與能力自由表達情緒、選擇工作，不因性別而受到限制。`
+      },
+      {
+        id: `q5`,
+        chapter: `respect`,
+        chapterName: `平等與尊重`,
+        parts: [`沒有經過同學的同意，不可以擅自翻看別人的鉛筆盒或詢問不想說的考試分數，因為每個人都有守護自己`, `與`, `的權利。`],
+        answers: [`祕密`, `隱私`],
+        choices: [`祕密`, `隱私`, `玩具`, `功課`],
+        explanation: `私人物品和不想公開的心事都屬於個人隱私，未經同意不可擅自翻看或隨意討論。`
+      },
+      {
+        id: `q6`,
+        chapter: `respect`,
+        chapterName: `平等與尊重`,
+        parts: [`如果同學未經同意就抱我，我應該勇敢`, `，保護自己的身體自主權；在網路上也不可隨便填寫`, `，避免遊戲帳號被盜用。`],
+        answers: [`拒絕對方`, `個人資料`],
+        choices: [`拒絕對方`, `個人資料`, `默默忍耐`, `公開密碼`],
+        explanation: `面對不舒服的身體接觸要勇敢說不、拒絕對方；在網路上也不能為了點數隨便填寫個資，才能保護自己。`
+      },
+      {
+        id: `q7`,
+        chapter: `guardians`,
+        chapterName: `校園守護者`,
+        parts: [`在學校裡有許多守護我們的人：受傷時可以到健康中心找`, `包紮，遇到生活或學習困擾可以找`, `老師聊聊，警衛伯伯則負責巡邏與門禁安全。`],
+        answers: [`護理師`, `輔導室`],
+        choices: [`護理師`, `輔導室`, `廚師`, `體育組`],
+        explanation: `健康中心的護理師幫受傷同學包紮；輔導室老師傾聽大家的煩惱；警衛則守護校園門禁與安全。`
+      },
+      {
+        id: `q8`,
+        chapter: `guardians`,
+        chapterName: `校園守護者`,
+        parts: [`處理資源回收、減少校園垃圾量的是`, `；協助整理圖書館書籍與維護上下學交通安全的則是`, `，我們要聽從指導並表達感謝。`],
+        answers: [`衛生隊`, `志工隊`],
+        choices: [`衛生隊`, `志工隊`, `合唱團`, `田徑隊`],
+        explanation: `由學生組成的衛生隊負責資源回收，由家長等組成的志工隊（愛心志工與導護志工）整理圖書與協助交通安全。`
+      },
+      {
+        id: `q9`,
+        chapter: `guardians`,
+        chapterName: `校園守護者`,
+        parts: [`使用圖書館時要遵守規定，發現公物損壞應主動報告師長，看到同學在遊戲場所插隊時要請他`, `。遵守規範與愛惜公物，正是學生`, `的表現。`],
+        answers: [`排隊使用`, `負責任`],
+        choices: [`排隊使用`, `負責任`, `互相爭吵`, `不理會`],
+        explanation: `學校制定規範是為了保障大家的學習權利與安全，愛惜公物與遵守規定就是負責任的好學生。`
+      },
+      {
+        id: `q10`,
+        chapter: `dfc`,
+        chapterName: `DFC 改變校園`,
+        parts: [`新北市丹鳳國小的小朋友發起「禮貌大改造」的`, `。他們在「感受」階段觀察到同學沒跟量體溫志工打招呼的原因是`, `或不認識志工，接著在「想像」階段討論解決方法。`],
+        answers: [`DFC 挑戰`, `害羞`],
+        choices: [`DFC 挑戰`, `害羞`, `生氣`, `粗心`],
+        explanation: `DFC（全球孩童創意行動挑戰）的第一步「感受」是觀察身邊問題並訪問原因，他們發現同學是因為害羞或不認識志工而沒打招呼。`
+      },
+      {
+        id: `q11`,
+        chapter: `dfc`,
+        chapterName: `DFC 改變校園`,
+        parts: [`進入「實踐」階段後，小組成員請學務主任宣導、在走廊張貼`, `與標語，並利用`, `播放禮貌口號，結果打招呼的人真的變多了！`],
+        answers: [`宣傳海報`, `校園廣播`],
+        choices: [`宣傳海報`, `校園廣播`, `期末考卷`, `聯絡簿`],
+        explanation: `透過集會宣導、張貼宣傳海報與標語，再加上校園廣播播放禮貌口號，讓很多同學一下子就學會主動打招呼！`
+      },
+      {
+        id: `q12`,
+        chapter: `dfc`,
+        chapterName: `DFC 改變校園`,
+        parts: [`在「分享」階段，小朋友向全校師生報告行動成果，獲得志工家長的讚賞。這告訴我們：校園裡的許多問題，都能透過自己的`, `與`, `來讓學校變得更好！`],
+        answers: [`創意行動`, `團隊合作`],
+        choices: [`創意行動`, `團隊合作`, `等待別人`, `大聲抱怨`],
+        explanation: `在學校當個好學生、將來成為好公民！只要願意觀察並採取創意行動、團隊合作，三年級也能讓校園更美好。`
+      }
+    ];
+
+    const GUARDIAN_DATA = {
+      nurse: {
+        tag: `各處室服務`,
+        title: `健康中心護理師`,
+        desc: `當我們在校園裡不小心跌倒或受傷時，可以到健康中心請護理師幫忙清潔與包紮傷口，守護大家的健康。`,
+        thanks: `有禮貌地說「謝謝護理師」，並聽從衛教指導好好照顧傷口。`
+      },
+      counselor: {
+        tag: `各處室服務`,
+        title: `輔導室老師`,
+        desc: `當我們在學習上遇到困難，或是在生活與交朋友時有心事、困擾，都可以找輔導室的老師聊聊。`,
+        thanks: `禮貌問好，誠實說出自己的想法，並感謝老師耐心的傾聽與陪伴。`
+      },
+      guard: {
+        tag: `校園安全守護`,
+        title: `學校警衛`,
+        desc: `警衛管理學校的門禁、定時巡邏校園的每個角落，不讓危險的人隨便進入，維護全校師生的安全。`,
+        thanks: `進出校門時微笑說聲「早安、謝謝」，不隨意攀爬圍牆，配合門禁規定。`
+      },
+      hygiene: {
+        tag: `學生服務團隊`,
+        title: `學生衛生隊`,
+        desc: `由同學組成的衛生隊每天辛苦處理資源回收與垃圾分類，大大減少學校的垃圾量，讓校園更乾淨。`,
+        thanks: `自己先把寶特瓶、紙類分類洗淨再拿去回收，並對衛生隊同學說聲辛苦了！`
+      },
+      library: {
+        tag: `志工服務`,
+        title: `愛心志工`,
+        desc: `愛心志工爸爸媽媽會幫忙整理圖書館的書籍、修補破掉的書頁，讓大家有整齊舒服的閱讀環境。`,
+        thanks: `遵守圖書館安靜規定、看完書放回正確位置，遇到志工時親切打招呼。`
+      },
+      traffic: {
+        tag: `志工服務`,
+        title: `交通導護志工隊`,
+        desc: `無論晴天或雨天，導護志工隊都在校門口協助指揮交通，守護同學上學與放學過馬路的安全。`,
+        thanks: `過馬路時感謝志工並聽從指揮，絕對不能不理會志工的指導喔！`
+      }
+    };
+
+    const DFC_DATA = [
+      {
+        badge: `階段 1：感受 (Feel)`,
+        title: `發現校門口的禮貌小問題`,
+        desc: `小組成員發現在校門口有些同學沒有主動跟量體溫的志工打招呼，於是去訪問同學沒打招呼的原因，發現主要是「害羞」或「不認識志工」。`
+      },
+      {
+        badge: `階段 2：想像 (Imagine)`,
+        title: `腦力激盪想出解決方法`,
+        desc: `隨機訪問後發現，其實大家都知道「主動打招呼」是有禮貌的表現，只是進出校門時忘記了。於是小組一起討論出各種提醒大家的方法！`
+      },
+      {
+        badge: `階段 3：實踐 (Do)`,
+        title: `海報、標語與校園廣播齊出動`,
+        desc: `先請學務主任在集會時宣導，接著在走廊與樓梯間張貼宣傳海報與創意標語，並用校園廣播播放禮貌口號。兩次調查後發現打招呼的人真的變多了！`
+      },
+      {
+        badge: `階段 4：分享 (Share)`,
+        title: `分享成果，校園充滿溫暖問候`,
+        desc: `小組成員向全校師生分享行動成果，志工家長也非常讚賞小朋友的改變！這次 DFC 挑戰成功喚起了全校對禮貌的重視。`
+      }
+    ];
+
+    const GENDER_TIPS = {
+      insect: `觀察昆蟲：不論男生或女生，都可以喜歡觀察陽臺上的螞蟻或昆蟲，每個人的興趣和喜好不一定受性別影響！`,
+      emotion: `表達情緒：傷心時想哭、開心時大笑，每個人都能自由表達自己的情緒，不需要因為性別而被限制。`,
+      police: `警察：只要擁有正義感、體能訓練與專業能力，男生和女生都能成為保護大家的好警察！`,
+      flight: `空服員：照顧旅客需要細心與專業溝通能力，不論性別，只要有興趣與能力都能勝任這份工作。`,
+      chef: `廚師：喜歡研究美食與料理的人，都可以依照自己的興趣與能力成為優秀的大廚師！`
+    };
+
+    const SELFCHECK_ITEMS = [
+      { id: `sc1`, text: `我有積極參與各種學校的活動。` },
+      { id: `sc2`, text: `我會配合幹部指示，共同完成班級事務。` },
+      { id: `sc3`, text: `我能和同學分工合作，完成各項事務或比賽。` },
+      { id: `sc4`, text: `我會對為我服務的人或團體表達感謝。` }
+    ];
+
+    let appState = {
+      answers: {},
+      status: {},
+      attempts: {},
+      firstTry: {},
+      activeSlot: {},
+      selfCheck: {},
+      relayChoice: null
+    };
+
+    function getBlankCount(q) {
+      return q.answers.length;
+    }
+
+    function ensureQuestionArrays(q) {
+      const count = getBlankCount(q);
+      if (!Array.isArray(appState.answers[q.id]) || appState.answers[q.id].length !== count) {
+        appState.answers[q.id] = new Array(count).fill(null);
+      }
+      if (typeof appState.activeSlot[q.id] !== `number` || appState.activeSlot[q.id] >= count) {
+        appState.activeSlot[q.id] = 0;
+      }
+    }
+
+    async function saveProgress() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore persistence error in non-host preview
+        }
+      }
+    }
+
+    function renderAllQuizzes() {
+      const containers = {
+        coop: document.getElementById(`quiz-list-coop`),
+        respect: document.getElementById(`quiz-list-respect`),
+        guardians: document.getElementById(`quiz-list-guardians`),
+        dfc: document.getElementById(`quiz-list-dfc`)
+      };
+
+      Object.keys(containers).forEach(function(ch) {
+        if (containers[ch]) containers[ch].innerHTML = ``;
+      });
+
+      QUIZ_DATA.forEach(function(q, idx) {
+        ensureQuestionArrays(q);
+        const container = containers[q.chapter];
+        if (!container) return;
+
+        const qStatus = appState.status[q.id] || `unanswered`;
+        const currentAns = appState.answers[q.id];
+        const activeIdx = appState.activeSlot[q.id];
+
+        const card = document.createElement(`article`);
+        card.className = `quiz-card` + (qStatus === `correct` ? ` solved` : ``);
+        card.id = `card-` + q.id;
+
+        // Meta row
+        const meta = document.createElement(`div`);
+        meta.className = `quiz-meta`;
+
+        const numBadge = document.createElement(`span`);
+        numBadge.className = `q-number-badge`;
+        numBadge.textContent = `第 ` + (idx + 1) + ` 題・` + q.chapterName;
+
+        const statusPill = document.createElement(`span`);
+        statusPill.className = `q-status-pill` + (qStatus === `correct` ? ` correct` : qStatus === `wrong` ? ` wrong` : ``);
+        if (qStatus === `correct`) {
+          statusPill.textContent = appState.firstTry[q.id] ? `一次答對・+10 分` : `答對了・+10 分`;
+        } else if (qStatus === `wrong`) {
+          statusPill.textContent = `再想一下喔`;
+        } else {
+          statusPill.textContent = `待作答`;
+        }
+
+        meta.appendChild(numBadge);
+        meta.appendChild(statusPill);
+        card.appendChild(meta);
+
+        // Sentence with blanks
+        const sentenceDiv = document.createElement(`div`);
+        sentenceDiv.className = `quiz-sentence`;
+
+        q.parts.forEach(function(partText, pIdx) {
+          const spanText = document.createTextNode(partText);
+          sentenceDiv.appendChild(spanText);
+
+          if (pIdx < q.answers.length) {
+            const val = currentAns[pIdx];
+            const slotBtn = document.createElement(`button`);
+            slotBtn.type = `button`;
+            let slotClass = `blank-slot`;
+            if (qStatus === `correct`) {
+              slotClass += ` slot-correct`;
+            } else if (qStatus === `wrong`) {
+              slotClass += val === q.answers[pIdx] ? ` slot-correct` : ` slot-wrong`;
+            } else {
+              if (val) slotClass += ` filled`;
+              if (activeIdx === pIdx) slotClass += ` active-target`;
+            }
+            slotBtn.className = slotClass;
+            slotBtn.textContent = val ? val : `（空格 ` + (pIdx + 1) + `）`;
+            slotBtn.setAttribute(`aria-label`, val ? `空格 ` + (pIdx + 1) + ` 已填入 ` + val + `，點擊清除` : `空格 ` + (pIdx + 1) + ` 尚未作答`);
+            slotBtn.disabled = qStatus === `correct`;
+            slotBtn.onclick = function() {
+              handleBlankClick(q.id, pIdx);
+            };
+            sentenceDiv.appendChild(slotBtn);
+          }
+        });
+        card.appendChild(sentenceDiv);
+
+        // Word bank
+        const bankWrap = document.createElement(`div`);
+        bankWrap.className = `word-bank-wrap`;
+
+        const bankLabel = document.createElement(`div`);
+        bankLabel.className = `word-bank-label`;
+        bankLabel.textContent = qStatus === `correct` ? `已完成填空：` : `請點選詞彙按鈕填入空格：`;
+        bankWrap.appendChild(bankLabel);
+
+        const bankDiv = document.createElement(`div`);
+        bankDiv.className = `word-bank`;
+
+        q.choices.forEach(function(word) {
+          const isUsed = currentAns.indexOf(word) !== -1;
+          const chip = document.createElement(`button`);
+          chip.type = `button`;
+          chip.className = `word-chip` + (isUsed ? ` used` : ``);
+          chip.textContent = word;
+          chip.disabled = isUsed || qStatus === `correct`;
+          chip.onclick = function() {
+            handleWordClick(q.id, word);
+          };
+          bankDiv.appendChild(chip);
+        });
+        bankWrap.appendChild(bankDiv);
+        card.appendChild(bankWrap);
+
+        // Action buttons
+        const actions = document.createElement(`div`);
+        actions.className = `quiz-actions`;
+
+        const allFilled = currentAns.every(function(v) { return v !== null; });
+
+        if (qStatus !== `correct`) {
+          const checkBtn = document.createElement(`button`);
+          checkBtn.type = `button`;
+          checkBtn.className = `btn btn-primary`;
+          checkBtn.textContent = `檢查答案`;
+          checkBtn.disabled = !allFilled;
+          checkBtn.onclick = function() {
+            checkQuestion(q.id);
+          };
+          actions.appendChild(checkBtn);
+
+          const clearBtn = document.createElement(`button`);
+          clearBtn.type = `button`;
+          clearBtn.className = `btn btn-ghost`;
+          clearBtn.textContent = `清空重填`;
+          clearBtn.disabled = currentAns.every(function(v) { return v === null; });
+          clearBtn.onclick = function() {
+            clearQuestion(q.id);
+          };
+          actions.appendChild(clearBtn);
+        }
+
+        card.appendChild(actions);
+
+        // Feedback & explanation
+        const fb = document.createElement(`div`);
+        fb.className = `quiz-feedback` + (qStatus === `correct` ? ` visible correct` : qStatus === `wrong` ? ` visible wrong` : ``);
+        fb.setAttribute(`aria-live`, `polite`);
+
+        if (qStatus === `correct`) {
+          const fbTitle = document.createElement(`div`);
+          fbTitle.className = `quiz-feedback-title`;
+          fbTitle.textContent = `太棒了！完全正確！`;
+          const fbBody = document.createElement(`p`);
+          fbBody.textContent = `解析：` + q.explanation;
+          fb.appendChild(fbTitle);
+          fb.appendChild(fbBody);
+        } else if (qStatus === `wrong`) {
+          const fbTitle = document.createElement(`div`);
+          fbTitle.className = `quiz-feedback-title`;
+          fbTitle.textContent = `差一點點！紅色框框的空格可以再換個詞彙試試看：`;
+          const fbHint = document.createElement(`p`);
+          fbHint.textContent = `小提示：點選紅色框框可以把詞彙拿出來，再從詞彙按鈕挑出更合適的答案，按下「檢查答案」！`;
+          fb.appendChild(fbTitle);
+          fb.appendChild(fbHint);
+        }
+
+        card.appendChild(fb);
+        container.appendChild(card);
+      });
+
+      updateScoreboard();
+    }
+
+    function handleBlankClick(qId, slotIdx) {
+      const q = QUIZ_DATA.find(function(item) { return item.id === qId; });
+      if (!q) return;
+      if (appState.status[qId] === `correct`) return;
+
+      ensureQuestionArrays(q);
+      if (appState.answers[qId][slotIdx] !== null) {
+        appState.answers[qId][slotIdx] = null;
+        if (appState.status[qId] === `wrong`) {
+          appState.status[qId] = `unanswered`;
+        }
+      }
+      appState.activeSlot[qId] = slotIdx;
+      saveProgress();
+      renderAllQuizzes();
+    }
+
+    function handleWordClick(qId, word) {
+      const q = QUIZ_DATA.find(function(item) { return item.id === qId; });
+      if (!q) return;
+      if (appState.status[qId] === `correct`) return;
+
+      ensureQuestionArrays(q);
+      const ansArr = appState.answers[qId];
+      if (ansArr.indexOf(word) !== -1) return;
+
+      let targetIdx = appState.activeSlot[qId];
+      if (ansArr[targetIdx] !== null) {
+        const firstEmpty = ansArr.indexOf(null);
+        if (firstEmpty !== -1) {
+          targetIdx = firstEmpty;
+        }
+      }
+
+      ansArr[targetIdx] = word;
+      if (appState.status[qId] === `wrong`) {
+        appState.status[qId] = `unanswered`;
+      }
+
+      const nextEmpty = ansArr.indexOf(null);
+      if (nextEmpty !== -1) {
+        appState.activeSlot[qId] = nextEmpty;
+      }
+
+      saveProgress();
+      renderAllQuizzes();
+    }
+
+    function clearQuestion(qId) {
+      const q = QUIZ_DATA.find(function(item) { return item.id === qId; });
+      if (!q) return;
+      appState.answers[qId] = new Array(getBlankCount(q)).fill(null);
+      appState.activeSlot[qId] = 0;
+      if (appState.status[qId] === `wrong`) {
+        appState.status[qId] = `unanswered`;
+      }
+      saveProgress();
+      renderAllQuizzes();
+    }
+
+    function checkQuestion(qId) {
+      const q = QUIZ_DATA.find(function(item) { return item.id === qId; });
+      if (!q) return;
+      ensureQuestionArrays(q);
+      const ansArr = appState.answers[qId];
+      if (ansArr.some(function(v) { return v === null; })) return;
+
+      appState.attempts[qId] = (appState.attempts[qId] || 0) + 1;
+      const isRight = q.answers.every(function(expected, i) {
+        return ansArr[i] === expected;
+      });
+
+      if (isRight) {
+        appState.status[qId] = `correct`;
+        if (appState.attempts[qId] === 1) {
+          appState.firstTry[qId] = true;
+        }
+      } else {
+        appState.status[qId] = `wrong`;
+      }
+
+      saveProgress();
+      renderAllQuizzes();
+    }
+
+    function updateScoreboard() {
+      let solvedCount = 0;
+      let firstTryCount = 0;
+      const chapterCounts = {
+        coop: { done: 0, total: 0, name: `1. 合作與競爭` },
+        respect: { done: 0, total: 0, name: `2. 平等與尊重` },
+        guardians: { done: 0, total: 0, name: `3. 校園守護者` },
+        dfc: { done: 0, total: 0, name: `4. DFC 改變校園` }
+      };
+
+      QUIZ_DATA.forEach(function(q) {
+        chapterCounts[q.chapter].total += 1;
+        if (appState.status[q.id] === `correct`) {
+          solvedCount += 1;
+          chapterCounts[q.chapter].done += 1;
+          if (appState.firstTry[q.id]) {
+            firstTryCount += 1;
+          }
+        }
+      });
+
+      const totalScore = solvedCount * 10;
+      const pct = Math.round((solvedCount / QUIZ_DATA.length) * 100);
+
+      const hudScore = document.getElementById(`hud-score`);
+      const hudProgress = document.getElementById(`hud-progress`);
+      const hudBar = document.getElementById(`hud-bar`);
+      const hudRank = document.getElementById(`hud-rank`);
+      const hudStars = document.getElementById(`hud-stars`);
+
+      if (hudScore) hudScore.textContent = totalScore + ` 分`;
+      if (hudProgress) hudProgress.textContent = solvedCount + ` / ` + QUIZ_DATA.length;
+      if (hudBar) hudBar.style.width = pct + `%`;
+      if (hudStars) hudStars.textContent = `一次答對：` + firstTryCount + ` 題`;
+
+      let rankText = `稱號：校園見習生`;
+      if (solvedCount >= 12) {
+        rankText = `稱號：超級校園模範生`;
+      } else if (solvedCount >= 8) {
+        rankText = `稱號：熱心合作小隊長`;
+      } else if (solvedCount >= 4) {
+        rankText = `稱號：有禮貌小學徒`;
+      }
+      if (hudRank) hudRank.textContent = rankText;
+
+      // Chapter badges
+      Object.keys(chapterCounts).forEach(function(key) {
+        const badge = document.getElementById(`badge-` + key);
+        if (badge) {
+          badge.textContent = `本關進度：` + chapterCounts[key].done + ` / ` + chapterCounts[key].total;
+        }
+      });
+
+      // Summary bars
+      const barsContainer = document.getElementById(`domain-bars`);
+      if (barsContainer) {
+        barsContainer.innerHTML = ``;
+        Object.keys(chapterCounts).forEach(function(key) {
+          const item = chapterCounts[key];
+          const barPct = Math.round((item.done / item.total) * 100);
+
+          const card = document.createElement(`div`);
+          card.className = `domain-bar-card`;
+
+          const top = document.createElement(`div`);
+          top.className = `domain-bar-top`;
+          const nameSpan = document.createElement(`span`);
+          nameSpan.textContent = item.name;
+          const scoreSpan = document.createElement(`span`);
+          scoreSpan.className = `domain-score-num`;
+          scoreSpan.textContent = (item.done * 10) + ` / ` + (item.total * 10) + ` 分`;
+          top.appendChild(nameSpan);
+          top.appendChild(scoreSpan);
+
+          const track = document.createElement(`div`);
+          track.className = `progress-track`;
+          const fill = document.createElement(`div`);
+          fill.className = `progress-fill`;
+          fill.style.width = barPct + `%`;
+          track.appendChild(fill);
+
+          card.appendChild(top);
+          card.appendChild(track);
+          barsContainer.appendChild(card);
+        });
+      }
+
+      const summaryMsg = document.getElementById(`summary-message`);
+      if (summaryMsg) {
+        if (solvedCount === 0) {
+          summaryMsg.textContent = `還沒開始闖關喔！往上滑動點選詞彙按鈕來回答 12 道題目吧！`;
+        } else if (solvedCount < QUIZ_DATA.length) {
+          summaryMsg.textContent = `你已經完成 ` + solvedCount + ` 題（獲得 ` + totalScore + ` 分），再完成 ` + (QUIZ_DATA.length - solvedCount) + ` 題就全部通關了！`;
+        } else {
+          summaryMsg.textContent = `恭喜全部通關！總分 ` + totalScore + ` 分（其中 ` + firstTryCount + ` 題一次答對），你是最棒的校園小公民！`;
+        }
+      }
+    }
+
+    function selectRelayChoice(choice) {
+      const box = document.getElementById(`relay-feedback`);
+      const buttons = document.querySelectorAll(`.story-choices .choice-pill`);
+      buttons.forEach(function(b, i) {
+        b.classList.remove(`active`);
+        if ((choice === `support` && i === 0) || (choice === `rank` && i === 1)) {
+          b.classList.add(`active`);
+        }
+      });
+
+      if (!box) return;
+      box.classList.add(`visible`);
+      if (choice === `support`) {
+        box.classList.add(`good`);
+        box.textContent = `好棒的想法！課本裡的同學也認為：「比賽得最後一名也沒關係，全班共同參與更重要！」只要一半以上同學贊成，老師就幫阿德爭取參賽機會！`;
+      } else {
+        box.classList.remove(`good`);
+        box.textContent = `雖然在乎名次很正常，但接力比賽也是班級共同合作、互相包容的機會。想想看：讓阿德一起參與，是不是更有全班一條心的感覺呢？`;
+      }
+      appState.relayChoice = choice;
+      saveProgress();
+    }
+
+    function showGenderTip(key, btn) {
+      const box = document.getElementById(`gender-tip-box`);
+      const chips = document.querySelectorAll(`.myth-chips .topic-chip`);
+      chips.forEach(function(c) { c.classList.remove(`active`); });
+      if (btn) btn.classList.add(`active`);
+      if (box && GENDER_TIPS[key]) {
+        box.textContent = GENDER_TIPS[key];
+      }
+    }
+
+    function togglePrivacyCard(el) {
+      if (!el) return;
+      el.classList.toggle(`revealed`);
+    }
+
+    function selectGuardian(key, btn) {
+      const data = GUARDIAN_DATA[key];
+      if (!data) return;
+
+      const btns = document.querySelectorAll(`.guardian-pills .guardian-btn`);
+      btns.forEach(function(b) { b.classList.remove(`active`); });
+      if (btn) btn.classList.add(`active`);
+
+      const tagEl = document.getElementById(`g-role-tag`);
+      const titleEl = document.getElementById(`g-role-title`);
+      const descEl = document.getElementById(`g-role-desc`);
+      const thanksEl = document.getElementById(`g-role-thanks`);
+
+      if (tagEl) tagEl.textContent = data.tag;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (thanksEl) thanksEl.textContent = data.thanks;
+    }
+
+    function selectDfcStep(idx, btn) {
+      const data = DFC_DATA[idx];
+      if (!data) return;
+
+      const btns = document.querySelectorAll(`.dfc-steps .dfc-step-btn`);
+      btns.forEach(function(b) { b.classList.remove(`active`); });
+      if (btn) btn.classList.add(`active`);
+
+      const badgeEl = document.getElementById(`dfc-step-badge`);
+      const titleEl = document.getElementById(`dfc-step-title`);
+      const descEl = document.getElementById(`dfc-step-desc`);
+
+      if (badgeEl) badgeEl.textContent = data.badge;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+    }
+
+    function renderSelfCheck() {
+      const tbody = document.getElementById(`selfcheck-tbody`);
+      if (!tbody) return;
+      tbody.innerHTML = ``;
+
+      const ratings = [`太棒了`, `很好`, `還可以`];
+
+      SELFCHECK_ITEMS.forEach(function(item) {
+        const tr = document.createElement(`tr`);
+        const tdText = document.createElement(`td`);
+        tdText.textContent = item.text;
+
+        const tdRate = document.createElement(`td`);
+        const group = document.createElement(`div`);
+        group.className = `rating-group`;
+
+        ratings.forEach(function(label) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `rating-btn` + (appState.selfCheck[item.id] === label ? ` selected` : ``);
+          btn.textContent = label;
+          btn.onclick = function() {
+            appState.selfCheck[item.id] = label;
+            saveProgress();
+            renderSelfCheck();
+          };
+          group.appendChild(btn);
+        });
+
+        tdRate.appendChild(group);
+        tr.appendChild(tdText);
+        tr.appendChild(tdRate);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function jumpToNextUnsolved() {
+      const target = QUIZ_DATA.find(function(q) {
+        return appState.status[q.id] !== `correct`;
+      });
+      if (target) {
+        const el = document.getElementById(`card-` + target.id);
+        if (el) {
+          el.scrollIntoView({ behavior: `smooth`, block: `center` });
+        }
+      } else {
+        const firstEl = document.getElementById(`card-q1`);
+        if (firstEl) {
+          firstEl.scrollIntoView({ behavior: `smooth`, block: `center` });
+        }
+      }
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認重置`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重新挑戰全部題目`;
+      appState = {
+        answers: {},
+        status: {},
+        attempts: {},
+        firstTry: {},
+        activeSlot: {},
+        selfCheck: {},
+        relayChoice: null
+      };
+      const relayBox = document.getElementById(`relay-feedback`);
+      if (relayBox) relayBox.classList.remove(`visible`);
+      document.querySelectorAll(`.story-choices .choice-pill`).forEach(function(b) {
+        b.classList.remove(`active`);
+      });
+      saveProgress();
+      renderAllQuizzes();
+      renderSelfCheck();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              answers: saved.answers || {},
+              status: saved.status || {},
+              attempts: saved.attempts || {},
+              firstTry: saved.firstTry || {},
+              activeSlot: saved.activeSlot || {},
+              selfCheck: saved.selfCheck || {},
+              relayChoice: saved.relayChoice || null
+            };
+          }
+        } catch (err) {
+          // Fallback to fresh state
+        }
+      }
+
+      if (appState.relayChoice) {
+        selectRelayChoice(appState.relayChoice);
+      }
+
+      renderAllQuizzes();
+      renderSelfCheck();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
